@@ -32,6 +32,14 @@ Joint first author on a study of box-supervised few-shot classification. A **9K-
 
 Replaced the first six attention blocks of a Vision Transformer with a neural cellular automaton. The hybrid reached **81.91% top-1 on CIFAR-100** with **6.46M parameters**.
 
+## Agent skills
+
+Open-source skills for Claude Code and any agent that reads `SKILL.md` files.
+
+- [**humanize**](https://github.com/DaganGera/humanize) — Rewrites prose to read as its human author wrote it, and measures the result against baselines of human writing across nine profiles.
+- [**eta**](https://github.com/DaganGera/eta) — Makes an agent give time estimates you can plan around, corrected against its own past results.
+- [**fable-mode**](https://github.com/DaganGera/fable-mode) — Working habits for an agent: verify facts, find the real cause, finish the task, report plainly.
+
 ## Other projects
 
 - [**The tokenizer tax**](https://github.com/DaganGera/tokenizer-tax) — Measured GPU decoding energy across Indian languages. On the NVIDIA T4 benchmark, Odia used **3.9×** the per-sentence energy of English with Qwen3.5-4B.
