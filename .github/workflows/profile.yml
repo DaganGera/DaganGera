@@ -1,0 +1,54 @@
+name: Refresh profile graphics
+
+# Draws the stats card and the contribution snake every day and pushes both
+# to the `output` branch, so main stays free of bot commits.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile.yml"
+      - "scripts/stats.py"
+      - "scripts/brand.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-graphics
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Stats card
+        run: python scripts/stats.py "${{ github.repository_owner }}" dist/stats.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?color_snake=#C6D63A&color_dots=#2A1023,#5A1844,#8E2A60,#C65A97,#C6D63A
+            dist/snake-light.svg?color_snake=#4A1237&color_dots=#EDE3EA,#D9B8CD,#C65A97,#8E2A60,#4A1237
+
+      - name: Push to the output branch
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: false
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
