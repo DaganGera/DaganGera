@@ -70,24 +70,16 @@ git clone https://github.com/DaganGera/humanize ~/.claude/skills/humanize
 ## Activity
 
 <!-- stats:start -->
-I joined GitHub in December 2024. Since then I have made 36 public repositories with 58 stars between them, and 309 contributions in the last year.
+I joined GitHub in December 2024. Since then I have made 36 public repositories with 58 stars between them, and 311 contributions in the last year.
 
-<table><tr>
-<td valign="top" width="50%"><sub>RECENTLY PUSHED</sub><ul>
-<li><a href="https://github.com/DaganGera/portfolio"><b>portfolio</b></a> <sub>26 Nov 2026</sub></li>
-<li><a href="https://github.com/DaganGera/fable-mode"><b>fable-mode</b></a> <sub>25 Nov 2026</sub></li>
-<li><a href="https://github.com/DaganGera/humanize"><b>humanize</b></a> <sub>25 Nov 2026</sub></li>
-<li><a href="https://github.com/DaganGera/eta"><b>eta</b></a> <sub>25 Nov 2026</sub></li>
-<li><a href="https://github.com/DaganGera/tokenizer-tax"><b>tokenizer-tax</b></a> <sub>18 Nov 2026</sub></li>
-</ul></td>
-<td valign="top" width="50%"><sub>RECENTLY STARTED</sub><ul>
-<li><a href="https://github.com/DaganGera/nca"><b>nca</b></a> <sub>started 18 Nov 2026</sub></li>
-<li><a href="https://github.com/DaganGera/SPOT-TAP"><b>SPOT-TAP</b></a> <sub>started 20 Oct 2026</sub></li>
-<li><a href="https://github.com/DaganGera/onion_research"><b>onion_research</b></a> <sub>started 4 Oct 2026</sub></li>
-<li><a href="https://github.com/DaganGera/siroi-landing"><b>siroi-landing</b></a> <sub>started 22 Sep 2026</sub></li>
-<li><a href="https://github.com/DaganGera/siroi"><b>siroi</b></a> <sub>started 22 Sep 2026</sub></li>
-</ul></td>
-</tr></table>
+| Recently worked on | | Recently started | |
+| :--- | ---: | :--- | ---: |
+| [portfolio](https://github.com/DaganGera/portfolio) | 26 Nov 2026 | [nca](https://github.com/DaganGera/nca) | 18 Nov 2026 |
+| [eta](https://github.com/DaganGera/eta) | 25 Nov 2026 | [SPOT-TAP](https://github.com/DaganGera/SPOT-TAP) | 20 Oct 2026 |
+| [humanize](https://github.com/DaganGera/humanize) | 25 Nov 2026 | [onion_research](https://github.com/DaganGera/onion_research) | 4 Oct 2026 |
+| [fable-mode](https://github.com/DaganGera/fable-mode) | 25 Nov 2026 | [siroi-landing](https://github.com/DaganGera/siroi-landing) | 22 Sep 2026 |
+| [tokenizer-tax](https://github.com/DaganGera/tokenizer-tax) | 16 Nov 2026 | [siroi](https://github.com/DaganGera/siroi) | 22 Sep 2026 |
+
 <sub>Updated daily by a workflow in this repository.</sub>
 <!-- stats:end -->
 

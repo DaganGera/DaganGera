@@ -23,7 +23,7 @@ query($login: String!) {
     contributionsCollection { contributionCalendar { totalContributions } }
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
       totalCount
-      nodes { name url description stargazerCount pushedAt createdAt }
+      nodes { name url stargazerCount createdAt defaultBranchRef { target { ... on Commit { authoredDate } } } }
     }
   }
 }"""
@@ -51,26 +51,35 @@ def render(u):
     stars = sum(r["stargazerCount"] for r in repos)
     contrib = u["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     joined = datetime.fromisoformat(u["createdAt"].replace("Z", "+00:00")).strftime("%B %Y")
-    recent = sorted(repos, key=lambda r: r["pushedAt"], reverse=True)[:5]
+    # Date of the newest commit, not pushedAt: a force-push or a branch change moves pushedAt
+    # without any new work.
+    for r in repos:
+        ref = r.get("defaultBranchRef") or {}
+        r["lastCommit"] = (ref.get("target") or {}).get("authoredDate") or r["createdAt"]
+    recent = sorted(repos, key=lambda r: r["lastCommit"], reverse=True)[:5]
     shown = {r["name"] for r in recent}
     started = sorted((r for r in repos if r["name"] not in shown), key=lambda r: r["createdAt"], reverse=True)[:5]
 
-    def item(r, note):
-        return f'<li><a href="{r["url"]}"><b>{r["name"]}</b></a> <sub>{note}</sub></li>'
+    def cell(r):
+        return f"[{r['name']}]({r['url']})"
+
+    # One row per pair, so both lists line up; dates get their own right-aligned column.
+    rows = []
+    for i in range(max(len(recent), len(started))):
+        a = recent[i] if i < len(recent) else None
+        b = started[i] if i < len(started) else None
+        rows.append(f"| {cell(a) if a else ''} | {day(a['lastCommit']) if a else ''} "
+                    f"| {cell(b) if b else ''} | {day(b['createdAt']) if b else ''} |")
 
     lines = [
         START,
         f"I joined GitHub in {joined}. Since then I have made {u['repositories']['totalCount']} public repositories "
         f"with {stars} stars between them, and {contrib} contributions in the last year.",
         "",
-        "<table><tr>",
-        '<td valign="top" width="50%"><sub>RECENTLY PUSHED</sub><ul>',
-        *[item(r, day(r["pushedAt"])) for r in recent],
-        "</ul></td>",
-        '<td valign="top" width="50%"><sub>RECENTLY STARTED</sub><ul>',
-        *[item(r, "started " + day(r["createdAt"])) for r in started],
-        "</ul></td>",
-        "</tr></table>",
+        "| Recently worked on | | Recently started | |",
+        "| :--- | ---: | :--- | ---: |",
+        *rows,
+        "",
         "<sub>Updated daily by a workflow in this repository.</sub>",
         END,
     ]
