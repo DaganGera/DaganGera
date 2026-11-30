@@ -336,8 +336,8 @@ def strip():
 
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
-    for name, fn in [("header", header), ("dish", dish), ("triton", triton), ("prga", prga), ("spot-tap", spot_tap),
-                     ("emergent-attention", emergent), ("tokenizer-tax", tokenizer), ("strip", strip)]:
+    for name, fn in [("header", header), ("dish", dish), ("triton", triton), ("tile-prga", prga), ("tile-spot-tap", spot_tap),
+                     ("tile-emergent-attention", emergent), ("tile-tokenizer-tax", tokenizer), ("strip", strip)]:
         out = ASSETS / f"{name}.svg"
         out.write_text(fn())
         print(f"{out.name:24} {out.stat().st_size // 1024} KB")
