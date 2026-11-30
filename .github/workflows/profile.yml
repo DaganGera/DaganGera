@@ -1,7 +1,7 @@
-name: Refresh profile graphics
+name: Refresh profile
 
-# Draws the stats card and the contribution snake every day and pushes both
-# to the `output` branch, so main stays free of bot commits.
+# Daily: rewrite the activity section of README.md from the GitHub API, and draw
+# the contribution snake onto the `output` branch.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -11,17 +11,16 @@ on:
     paths:
       - ".github/workflows/profile.yml"
       - "scripts/stats.py"
-      - "scripts/brand.py"
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-graphics
-  cancel-in-progress: true
+  group: profile
+  cancel-in-progress: false
 
 jobs:
-  draw:
+  readme:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -30,21 +29,30 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Stats card
-        run: python scripts/stats.py "${{ github.repository_owner }}" dist/stats.svg
+      - name: Rewrite the activity section
+        run: python scripts/stats.py "${{ github.repository_owner }}" README.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Contribution snake
-        uses: Platane/snk/svg-only@v3
+      - name: Commit if it changed
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Refresh activity"
+          git push
+
+  snake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake-dark.svg?color_snake=#C6D63A&color_dots=#2A1023,#5A1844,#8E2A60,#C65A97,#C6D63A
             dist/snake-light.svg?color_snake=#4A1237&color_dots=#EDE3EA,#D9B8CD,#C65A97,#8E2A60,#4A1237
 
-      - name: Push to the output branch
-        uses: crazy-max/ghaction-github-pages@v5
+      - uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: output
           build_dir: dist
