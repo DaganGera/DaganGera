@@ -1,10 +1,10 @@
-"""Cut small static subsets of Fraunces and IBM Plex Mono for embedding in SVGs.
+"""Cut two small static fonts for the record in assets/record*.svg.
 
-Both fonts are under the SIL Open Font License. Sources are the TTFs in
-github.com/google/fonts (ofl/fraunces, ofl/ibmplexmono).
+Both are under the SIL Open Font License: Anybody (display) and Host Grotesk
+(text), the pair used on marcben.vercel.app. Sources are the variable fonts.
 Needs: pip install fonttools brotli
 
-    python scripts/build_fonts.py Fraunces.ttf Fraunces-Italic.ttf IBMPlexMono-Regular.ttf IBMPlexMono-Medium.ttf
+    python scripts/build_fonts.py Anybody[wdth,wght].woff2 HostGrotesk[wght].woff2
 """
 import sys
 from pathlib import Path
@@ -14,26 +14,16 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 OUT = Path(__file__).parent / "fonts"
-CHARS = "".join(chr(c) for c in range(0x20, 0x7F)) + "·×±→←—–’‘“”…•"
-
-# name: (source index, variable axes to pin or None for a static font)
-CUTS = {
-    "fd.woff2": (0, {"opsz": 144, "wght": 560, "SOFT": 50, "WONK": 1}),  # display roman
-    "fi.woff2": (1, {"opsz": 144, "wght": 380, "SOFT": 100, "WONK": 1}),  # display italic
-    "mr.woff2": (2, None),  # Plex Mono Regular
-    "mm.woff2": (3, None),  # Plex Mono Medium
-}
+CHARS = "".join(chr(c) for c in range(0x20, 0x7F)) + "’"
+CUTS = {"display.woff2": {"wdth": 74, "wght": 800}, "text.woff2": {"wght": 500}}
 
 
 def main(*srcs):
     OUT.mkdir(exist_ok=True)
-    for name, (i, axes) in CUTS.items():
-        font = TTFont(srcs[i])
-        if axes:
-            font = instantiateVariableFont(font, axes)
+    for (name, axes), src in zip(CUTS.items(), srcs, strict=True):
+        font = instantiateVariableFont(TTFont(src), axes)
         opts = subset.Options()
         opts.flavor = "woff2"
-        opts.layout_features = ["kern", "liga", "lnum", "tnum"]
         sub = subset.Subsetter(opts)
         sub.populate(text=CHARS)
         sub.subset(font)
@@ -43,4 +33,4 @@ def main(*srcs):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:3])

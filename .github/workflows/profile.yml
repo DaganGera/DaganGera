@@ -1,7 +1,7 @@
 name: Refresh profile
 
-# Daily: rewrite the activity section of README.md from the GitHub API, and draw
-# the contribution snake onto the `output` branch.
+# Daily: press the last year of contributions into assets/record.svg and
+# rewrite the sentence under it in README.md.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  readme:
+  record:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -29,34 +29,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Rewrite the activity section
-        run: python scripts/stats.py "${{ github.repository_owner }}" README.md
+      - name: Press the record
+        run: python scripts/stats.py "${{ github.repository_owner }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit if it changed
         run: |
-          git diff --quiet README.md && exit 0
+          git diff --quiet && exit 0
           git config user.name "Marcben James Samuel"
           git config user.email "192110461+DaganGera@users.noreply.github.com"
           git commit -am "Refresh activity"
           git push
-
-  snake:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-dark.svg?color_snake=#C6D63A&color_dots=#2A1023,#5A1844,#8E2A60,#C65A97,#C6D63A
-            dist/snake-light.svg?color_snake=#4A1237&color_dots=#EDE3EA,#D9B8CD,#C65A97,#8E2A60,#4A1237
-
-      - uses: crazy-max/ghaction-github-pages@v5
-        with:
-          target_branch: output
-          build_dir: dist
-          keep_history: false
-          jekyll: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
