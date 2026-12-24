@@ -70,15 +70,15 @@ git clone https://github.com/DaganGera/humanize ~/.claude/skills/humanize
 ## Activity
 
 <!-- stats:start -->
-I joined GitHub in December 2024. Since then I have made 31 public repositories with 52 stars between them, and 447 contributions in the last year.
+I joined GitHub in December 2024. Since then I have made 32 public repositories with 52 stars between them, and 490 contributions in the last year.
 
 | Recently worked on | | Recently started | |
 | :--- | ---: | :--- | ---: |
-| [portfolio](https://github.com/DaganGera/portfolio) | 22 Dec 2026 | [nca](https://github.com/DaganGera/nca) | 18 Nov 2026 |
+| [portfolio](https://github.com/DaganGera/portfolio) | 24 Dec 2026 | [tokenizer-tax](https://github.com/DaganGera/tokenizer-tax) | 18 Nov 2026 |
+| [rollcall](https://github.com/DaganGera/rollcall) | 24 Dec 2026 | [nca](https://github.com/DaganGera/nca) | 18 Nov 2026 |
 | [eta](https://github.com/DaganGera/eta) | 25 Nov 2026 | [SPOT-TAP](https://github.com/DaganGera/SPOT-TAP) | 20 Oct 2026 |
 | [humanize](https://github.com/DaganGera/humanize) | 25 Nov 2026 | [onion_research](https://github.com/DaganGera/onion_research) | 4 Oct 2026 |
 | [fable-mode](https://github.com/DaganGera/fable-mode) | 25 Nov 2026 | [siroi-landing](https://github.com/DaganGera/siroi-landing) | 22 Sep 2026 |
-| [tokenizer-tax](https://github.com/DaganGera/tokenizer-tax) | 16 Nov 2026 | [siroi](https://github.com/DaganGera/siroi) | 22 Sep 2026 |
 
 <sub>Updated daily by a workflow in this repository.</sub>
 <!-- stats:end -->
