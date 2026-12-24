@@ -76,7 +76,7 @@ git clone https://github.com/DaganGera/humanize ~/.claude/skills/humanize
 <picture><source media="(max-width: 640px)" srcset="./assets/record-m.svg"><img src="./assets/record.svg" alt="The last year on GitHub drawn as a vinyl record. Each day is a mark round the disc, longer when more was done, and the needle rests on today." width="100%"></picture>
 
 <!-- stats:start -->
-I joined GitHub in December 2024 and have made 31 public repositories since, with 52 stars between them. The latest work is in [portfolio](https://github.com/DaganGera/portfolio), [rollcall](https://github.com/DaganGera/rollcall) and [eta](https://github.com/DaganGera/eta).
+I joined GitHub in December 2024 and have made 31 public repositories since, with 52 stars between them. The latest work is in [rollcall](https://github.com/DaganGera/rollcall), [portfolio](https://github.com/DaganGera/portfolio) and [eta](https://github.com/DaganGera/eta).
 
 <sub>Redrawn every morning. Commits to this page are not counted.</sub>
 <!-- stats:end -->
